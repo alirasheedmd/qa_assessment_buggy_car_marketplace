@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Car Marketplace QA Assessment</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">QA Assessment</p>
+      <h1>Mini Car Marketplace</h1>
+    </div>
+    <nav>
+      <a href="#search">Search</a>
+      <a href="#lead">Lead Form</a>
+      <a href="#listing">Create Listing</a>
+      <a href="#admin">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel" id="search">
+      <div class="section-title">
+        <h2>Search Cars</h2>
+        <p>Find cars by brand and price.</p>
+      </div>
+
+      <div class="filters">
+        <label>
+          Brand
+          <select id="brandFilter">
+            <option value="">All Brands</option>
+            <option value="Toyota">Toyota</option>
+            <option value="Honda">Honda</option>
+            <option value="BMW">BMW</option>
+          </select>
+        </label>
+
+        <label>
+          Min Price
+          <input id="minPrice" type="number" placeholder="0" />
+        </label>
+
+        <label>
+          Max Price
+          <input id="maxPrice" type="number" placeholder="50000" />
+        </label>
+
+        <button id="applyFilters" class="primary">Apply Filters</button>
+        <button id="resetFilters" class="secondary">Reset</button>
+      </div>
+
+      <p id="resultCount" class="muted">Showing 6 cars</p>
+      <div id="carList" class="grid"></div>
+    </section>
+
+    <section class="panel" id="lead">
+      <div class="section-title">
+        <h2>Lead / Contact Form</h2>
+        <p>Send interest for a car listing.</p>
+      </div>
+
+      <form id="leadForm" class="form">
+        <label>
+          Full Name *
+          <input id="leadName" placeholder="Enter your name" />
+        </label>
+        <label>
+          Phone Number *
+          <input id="leadPhone" placeholder="e.g. 012345678" />
+        </label>
+        <label>
+          Interested Car *
+          <select id="leadCar">
+            <option value="">Select car</option>
+            <option value="Toyota Camry">Toyota Camry</option>
+            <option value="Honda Civic">Honda Civic</option>
+            <option value="BMW X5">BMW X5</option>
+          </select>
+        </label>
+        <label>
+          Message
+          <textarea id="leadMessage" placeholder="I am interested..."></textarea>
+        </label>
+        <button id="leadSubmit" class="primary" type="submit">Submit Lead</button>
+        <p id="leadStatus" class="status"></p>
+      </form>
+
+      <div class="mini-admin">
+        <h3>Internal Lead Preview</h3>
+        <ul id="leadPreview"></ul>
+      </div>
+    </section>
+
+    <section class="panel" id="listing">
+      <div class="section-title">
+        <h2>Create Car Listing</h2>
+        <p>Seller submits a used car listing.</p>
+      </div>
+
+      <form id="listingForm" class="form">
+        <label>
+          Brand *
+          <input id="listingBrand" placeholder="Toyota" />
+        </label>
+        <label>
+          Model *
+          <input id="listingModel" placeholder="Camry" />
+        </label>
+        <label>
+          Year *
+          <input id="listingYear" type="number" placeholder="2020" />
+        </label>
+        <label>
+          Price *
+          <input id="listingPrice" type="number" placeholder="25000" />
+        </label>
+        <label>
+          Mileage *
+          <input id="listingMileage" type="number" placeholder="35000" />
+        </label>
+        <label>
+          Upload Image *
+          <input id="listingImage" type="file" accept="image/*" />
+        </label>
+        <button class="primary" type="submit">Create Listing</button>
+        <p id="listingStatus" class="status"></p>
+      </form>
+    </section>
+
+    <section class="panel" id="admin">
+      <div class="section-title">
+        <h2>Admin Login</h2>
+        <p>Demo admin area for permission testing.</p>
+      </div>
+
+      <form id="adminForm" class="form">
+        <label>
+          Email
+          <input id="adminEmail" type="email" placeholder="admin@example.com" />
+        </label>
+        <label>
+          Password
+          <input id="adminPassword" type="password" placeholder="password" />
+        </label>
+        <button class="primary" type="submit">Login</button>
+        <p id="adminStatus" class="status"></p>
+      </form>
+
+      <div id="adminPanel" class="admin-panel hidden">
+        <h3>Admin Panel</h3>
+        <p>Confidential lead data should only be visible after valid admin login.</p>
+        <button id="logoutBtn" class="secondary" type="button">Logout</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mini QA assessment app — intentionally contains bugs.</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
